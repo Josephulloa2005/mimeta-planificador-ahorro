@@ -146,9 +146,17 @@ document.getElementById("revokeInviteButton").addEventListener("click",async()=>
 });
 document.getElementById("copyInviteButton").addEventListener("click",async()=>{const field=document.getElementById("inviteLink");try{await navigator.clipboard.writeText(field.value);showToast("Enlace copiado")}catch{field.select();if(document.execCommand("copy"))showToast("Enlace copiado");else showToast("No se pudo copiar. Selecciona y copia el enlace.")}});
 document.getElementById("inviteForm").addEventListener("submit",e=>{if(e.submitter?.value==="cancel"){document.getElementById("inviteDialog").close()}});
-document.getElementById("aiForm").addEventListener("submit",async e=>{e.preventDefault();if(e.submitter?.value==="cancel"){document.getElementById("aiDialog").close();return}const b=document.getElementById("generateButton");b.disabled=true;b.textContent="Generando...";try{const r=await fetch(new URL("./api/generate",location.href),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:document.getElementById("aiModel").value,apiKey:document.getElementById("aiKey").value,prompt:`${document.getElementById("aiPrompt").value}
-
-Devuelve exclusivamente JSON con claves: name, goalDate(YYYY-MM), location, currency, goal, saved, months, participants(nombre/saved), budget(categoria/item/estimated/real/status), schedule(month/amount/contributed/note), emergency(goal/saved/used). La suma de estimated debe ser igual a goal. Genera schedule para todos los meses del plan.`})});let result;try{result=await r.json()}catch{throw new Error("El servidor de IA no está disponible. GitHub Pages requiere un backend aparte para esta función.")}if(!r.ok)throw new Error(result.error||"No se pudo generar");if(!result.plan||typeof result.plan.goal!=="number"||!Array.isArray(result.plan.budget))throw new Error("El resultado no tiene el formato esperado");plan={...structuredClone(defaultPlan),...result.plan};savePlan();document.getElementById("aiDialog").close();showToast("Plan generado y listo para editar")}catch(err){showToast(err.message)}finally{b.disabled=false;b.textContent="Generar plan"}});
+document.getElementById("aiForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(e.submitter?.value==="cancel"){document.getElementById("aiDialog").close();return}
+ const button=document.getElementById("generateButton");
+ button.disabled=true;button.textContent="Generando…";
+ try{
+  plan={...structuredClone(defaultPlan),...generatePlanFromDescription(document.getElementById("aiPrompt").value),id:activePlanId};
+  savePlan();document.getElementById("aiDialog").close();showToast("Borrador creado. Revisa y ajusta los montos.");
+ }catch(error){showToast(error.message)}
+ finally{button.disabled=false;button.textContent="Generar plan"}
+});
 function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3500)}
 async function initializeApp(){
  if(sharedInvite){

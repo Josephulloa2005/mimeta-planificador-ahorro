@@ -12,7 +12,7 @@ No requiere dependencias adicionales. Los planes se guardan localmente, salvo cu
 
 ## Publicar e instalar en iPhone
 
-El archivo `render.yaml` configura Render para ejecutar el servidor Node, servir la PWA y mantener disponible el endpoint de IA en el mismo sitio HTTPS.
+El archivo `render.yaml` configura Render para ejecutar el servidor Node y servir la PWA en HTTPS.
 
 1. Sube este proyecto a un repositorio GitHub.
 2. En Render, crea un **Blueprint** y conecta ese repositorio; Render detectará `render.yaml` y publicará el servicio.
@@ -39,13 +39,9 @@ En **Plan mensual**, registra el monto aportado y marca las casillas **Aporte lo
 
 En **Resumen → Recordatorios** puedes activar avisos mensuales para registrar el aporte, revisar la meta y revisar el progreso. El valor inicial es el día 30 a las 9:00 a. m., hora de Santo Domingo; si el mes no llega a ese día, el aviso se calcula para su último día. El aviso aparece dentro de la app cuando está abierta y hay un registro de ahorro para ese mes. No es una notificación push y no llega con la app cerrada; la configuración y el control de avisos se guardan en el navegador de cada dispositivo.
 
-## Generar con IA
+## Generar planes sin clave
 
-La función usa la API de OpenAI. Escribe una clave API en el formulario de IA para cada solicitud; no se guarda en el navegador ni en los datos del plan. La clave se envía al servidor local y este contacta `api.openai.com`. El uso de la API puede tener costo según tu cuenta y modelo.
-
-Puedes editar el resultado generado antes de usarlo. La IA puede cometer errores en sus cálculos; verifica presupuestos, fechas y aportes.
-
-La generación con IA requiere el servidor Node activo. La clave API se ingresa para cada solicitud y no se guarda en el navegador; nunca la añadas al repositorio.
+El generador local no usa una API externa, cuenta ni clave. Interpreta el presupuesto y los datos opcionales del texto (fecha, ubicación, plazo y participantes) y propone categorías y aportes mensuales mediante reglas. Incluye plantillas para mudanzas, viajes, estudios, vehículos y hogar; para otros objetivos usa una distribución general. El resultado es un borrador editable, no una recomendación financiera ni una respuesta generada por un modelo de IA.
 
 ## Exportar
 

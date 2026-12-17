@@ -1,8 +1,9 @@
-const CACHE_NAME = "mimeta-shell-v3";
+const CACHE_NAME = "mimeta-shell-v4";
 const APP_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./plan-generator.js",
   "./app.js",
   "./logo.svg",
   "./manifest.webmanifest",

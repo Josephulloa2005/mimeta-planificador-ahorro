@@ -33,7 +33,7 @@
         <button class="btn ghost" id="themeButton" aria-pressed="false">Modo oscuro</button>
         <button class="btn ghost" id="inviteButton"><span aria-hidden="true">↗</span> Invitar</button>
         <button class="btn ghost" id="newPlanButton"><span aria-hidden="true">＋</span> Nuevo plan</button>
-        <button class="btn primary" id="openAiButton">Generar con IA</button>
+        <button class="btn primary" id="openAiButton">Generar plan</button>
         <details class="more-menu">
           <summary>Más</summary>
           <div class="more-menu-items">
@@ -113,12 +113,10 @@
 
   <dialog id="aiDialog">
     <form method="dialog" id="aiForm">
-      <div class="dialog-header"><div><p class="eyebrow">Asistente</p><h2>Crear plan con IA</h2></div><button class="icon-button" value="cancel" aria-label="Cerrar">×</button></div>
+      <div class="dialog-header"><div><p class="eyebrow">Generador local</p><h2>Crear plan automáticamente</h2></div><button class="icon-button" value="cancel" aria-label="Cerrar">×</button></div>
       <label>Describe el plan<textarea id="aiPrompt" rows="5">Quiero una mudanza en Santo Domingo Este para junio de 2027, presupuesto de RD$235,000, dos participantes y 6 meses de ahorro.</textarea></label>
-      <div class="form-grid"><label>Modelo<input id="aiModel" value="gpt-4o-mini"></label></div>
-      <label>Clave API<input id="aiKey" type="password" autocomplete="off" placeholder="Se usa solo en esta solicitud"></label>
-      <p class="privacy-note" id="aiAvailability">La generación con IA requiere que el servidor esté activo. En una publicación estática de GitHub Pages se necesita configurar un backend aparte.</p>
-      <p class="privacy-note">La clave no se guarda ni se incluye en el plan.</p>
+      <p class="privacy-note">Genera un borrador en este dispositivo, sin clave API ni conexión a un servicio de IA. Indica el presupuesto y, si quieres, fecha, ubicación, participantes y plazo.</p>
+      <p class="privacy-note">El presupuesto sugerido usa reglas y categorías comunes; revisa y edita el plan antes de usarlo.</p>
       <div class="dialog-actions"><button class="btn ghost" value="cancel">Cancelar</button><button class="btn primary" id="generateButton" value="default">Generar plan</button></div>
     </form>
   </dialog>
@@ -133,6 +131,7 @@
     </form>
   </dialog>
   <div class="toast" id="toast"></div>
+  <script src="plan-generator.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
