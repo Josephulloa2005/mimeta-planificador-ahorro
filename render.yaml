@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: mimeta-planificador-ahorro
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /

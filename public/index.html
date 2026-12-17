@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b50">
+  <meta name="description" content="Planifica metas de ahorro y lleva el seguimiento de tus aportes.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MiMeta">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Planificador de ahorro</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img class="brand-logo" src="logo.svg" alt=""><div><strong>MiMeta</strong><small>Planifica con intención</small></div></div>
+    <nav>
+      <button class="nav-item active" data-view="overview"><span>◫</span> Resumen</button>
+      <button class="nav-item" data-view="budget"><span>▦</span> Presupuesto</button>
+      <button class="nav-item" data-view="schedule"><span>▤</span> Plan mensual</button>
+      <button class="nav-item" data-view="emergency"><span>◎</span> Emergencias</button>
+      <button class="nav-item" data-view="contingency"><span>⚑</span> Contingencia</button>
+    </nav>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="page-identity"><img class="page-logo" src="logo.svg" alt=""><div><p class="eyebrow">Mi plan de ahorro</p><h1 id="titleHeading">Mudanza familiar</h1></div></div>
+      <div class="actions">
+        <select id="planSelect" aria-label="Seleccionar plan"></select>
+        <button class="btn ghost" id="themeButton" aria-pressed="false">Modo oscuro</button>
+        <button class="btn ghost" id="inviteButton"><span aria-hidden="true">↗</span> Invitar</button>
+        <button class="btn ghost" id="newPlanButton"><span aria-hidden="true">＋</span> Nuevo plan</button>
+        <button class="btn primary" id="openAiButton">Generar con IA</button>
+        <details class="more-menu">
+          <summary>Más</summary>
+          <div class="more-menu-items">
+            <button class="btn ghost" id="printButton">Guardar PDF</button>
+            <button class="btn ghost" id="resetButton">Restablecer</button>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <section class="view active" id="overview">
+      <div class="hero">
+        <div><span class="status-pill" id="statusPill">En planificación</span><h2 id="heroGoal">Mi meta de ahorro</h2><p id="heroMeta"></p></div>
+        <div class="hero-actions">
+          <label>Meta total<div class="input-prefix"><span id="currencyPrefix">$</span><input id="goalInput" type="number" min="0"></div></label>
+          <label>Ahorro actual<div class="input-prefix"><span id="currencyPrefixSaved">$</span><input id="savedInput" type="number" min="0"></div></label>
+        </div>
+      </div>
+      <div class="metric-grid">
+        <article><span>Meta presupuestada</span><strong id="goalMetric">$0</strong></article>
+        <article><span>Ahorro acumulado</span><strong id="savedMetric">$0</strong></article>
+        <article><span>Saldo restante</span><strong id="remainingMetric">$0</strong></article>
+        <article><span>Progreso</span><strong id="progressMetric">0%</strong></article>
+      </div>
+      <div class="progress-card"><div class="progress-label"><span>Progreso hacia la meta</span><strong id="progressLabel">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div></div>
+      <div class="two-column">
+        <article class="panel"><div class="panel-header"><div><p class="eyebrow">Participantes</p><h3>Aportes</h3></div></div><div id="participantsList"></div><button class="text-button" id="addParticipant">+ Agregar participante</button><p class="privacy-note">Invita a otras personas para compartir una copia del plan.</p></article>
+        <article class="panel"><div class="panel-header"><div><p class="eyebrow">Configuración</p><h3>Datos del plan</h3></div></div>
+          <div class="form-grid">
+            <label>Nombre del plan<input id="planNameInput"></label>
+            <label>Fecha meta<input id="goalDateInput" type="month"></label>
+            <label>Ubicación<input id="locationInput"></label>
+            <label>Moneda<select id="currencyInput"><option value="RD$">RD$</option><option value="$">$</option><option value="€">€</option><option value="MX$">MX$</option></select></label>
+            <label>Meses de ahorro<input id="monthsInput" type="number" min="1" max="120"></label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="budget">
+      <div class="section-heading"><div><p class="eyebrow">Planificación</p><h2>Presupuesto detallado</h2></div><button class="btn soft" id="addBudgetItem">+ Agregar concepto</button></div>
+      <div class="table-card"><table><thead><tr><th>Categoría</th><th>Concepto</th><th>Estimado</th><th>Real</th><th>Estado</th><th></th></tr></thead><tbody id="budgetTable"></tbody></table></div>
+    </section>
+
+    <section class="view" id="schedule">
+      <div class="section-heading"><div><p class="eyebrow">Seguimiento</p><h2>Plan mensual de ahorro</h2></div></div>
+      <div class="table-card"><table><thead><tr><th>Mes</th><th>Meta del mes</th><th>Aportado</th><th>Acumulado</th><th>Aporte logrado</th><th>Meta lograda</th></tr></thead><tbody id="scheduleTable"></tbody></table></div>
+    </section>
+
+    <section class="view" id="emergency">
+      <div class="section-heading"><div><p class="eyebrow">Protección</p><h2>Fondo de emergencias</h2></div></div>
+      <div class="metric-grid small"><article><span>Meta del fondo</span><strong id="emergencyGoal">$0</strong></article><article><span>Aporte mensual</span><strong id="emergencyMonthly">$0</strong></article><article><span>Ahorro actual</span><strong id="emergencySaved">$0</strong></article><article><span>Saldo disponible</span><strong id="emergencyBalance">$0</strong></article></div>
+      <article class="panel"><div class="form-grid wide"><label>Meta del fondo<input id="emergencyGoalInput" type="number" min="0"></label><label>Ahorro actual<input id="emergencySavedInput" type="number" min="0"></label><label>Gastos utilizados<input id="emergencyUsedInput" type="number" min="0"></label></div></article>
+    </section>
+
+    <section class="view" id="contingency"><div class="section-heading"><div><p class="eyebrow">Escenarios</p><h2>Contingencia y extensiones</h2></div></div><div id="contingencyCards" class="scenario-grid"></div></section>
+  </main>
+
+  <dialog id="aiDialog">
+    <form method="dialog" id="aiForm">
+      <div class="dialog-header"><div><p class="eyebrow">Asistente</p><h2>Crear plan con IA</h2></div><button class="icon-button" value="cancel" aria-label="Cerrar">×</button></div>
+      <label>Describe el plan<textarea id="aiPrompt" rows="5">Quiero una mudanza en Santo Domingo Este para junio de 2027, presupuesto de RD$235,000, dos participantes y 6 meses de ahorro.</textarea></label>
+      <div class="form-grid"><label>Modelo<input id="aiModel" value="gpt-4o-mini"></label></div>
+      <label>Clave API<input id="aiKey" type="password" autocomplete="off" placeholder="Se usa solo en esta solicitud"></label>
+      <p class="privacy-note" id="aiAvailability">La generación con IA requiere que el servidor esté activo. En una publicación estática de GitHub Pages se necesita configurar un backend aparte.</p>
+      <p class="privacy-note">La clave no se guarda ni se incluye en el plan.</p>
+      <div class="dialog-actions"><button class="btn ghost" value="cancel">Cancelar</button><button class="btn primary" id="generateButton" value="default">Generar plan</button></div>
+    </form>
+  </dialog>
+  <dialog id="inviteDialog">
+    <form method="dialog" id="inviteForm">
+      <div class="dialog-header"><div><p class="eyebrow">Ahorro en equipo</p><h2>Invita a seguir este plan</h2></div><button class="icon-button" value="cancel" aria-label="Cerrar">×</button></div>
+      <p>Comparte este enlace para que otras personas abran una copia del plan y puedan registrar sus avances en su dispositivo.</p>
+      <div class="invite-warning">Los avances no se sincronizan entre dispositivos. El enlace contiene los datos actuales del plan; compártelo solo con personas de confianza.</div>
+      <label>Enlace de invitación<input id="inviteLink" readonly></label>
+      <p class="privacy-note" id="inviteAvailability"></p>
+      <div class="dialog-actions"><button class="btn ghost" value="cancel">Cerrar</button><button class="btn primary" id="copyInviteButton" type="button">Copiar enlace</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

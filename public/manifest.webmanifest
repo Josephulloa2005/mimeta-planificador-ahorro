@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "MiMeta - Planificador de ahorro",
+  "short_name": "MiMeta",
+  "description": "Planifica metas de ahorro y lleva el seguimiento de tus aportes.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f5",
+  "theme_color": "#176b50",
+  "icons": [
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
