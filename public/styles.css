@@ -89,6 +89,20 @@ input:focus, select:focus, textarea:focus { border-color: #75ae8e; box-shadow: 0
 .remove-button:hover, .icon-button:hover { background: var(--paper); color: var(--ink); }
 .text-button { margin-top: 10px; padding: 7px 0; border: 0; background: transparent; color: var(--green); cursor: pointer; font-size: 12px; font-weight: 800; }
 .privacy-note { color: var(--muted); font-size: 11px; line-height: 1.55; }
+.reminder-notice { display: flex; max-width: 1500px; align-items: center; gap: 12px; margin: 16px auto 0; padding: 13px 18px; border: 1px solid #c8dfcf; border-radius: 12px; background: var(--green-soft); color: var(--green-dark); }
+.reminder-notice[hidden] { display: none; }
+.reminder-notice p { flex: 1; margin: 0; font-size: 13px; font-weight: 650; line-height: 1.5; }
+.reminder-notice-icon { font-size: 20px; }
+.reminder-notice .remove-button { flex: 0 0 auto; color: var(--green-dark); }
+.reminder-settings { margin-top: 14px; }
+.reminder-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 13px 0 16px; }
+.reminder-option { display: flex; min-width: 0; align-items: flex-start; gap: 9px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; }
+.reminder-option input { width: 18px; min-width: 18px; height: 18px; min-height: 18px; margin: 1px 0 0; padding: 0; accent-color: var(--green); }
+.reminder-option span { display: grid; gap: 4px; }
+.reminder-option strong { font-size: 12px; }
+.reminder-option small { color: var(--muted); font-size: 10px; line-height: 1.4; }
+.reminder-timing { display: grid; grid-template-columns: minmax(120px, 180px) minmax(130px, 180px) auto; align-items: end; gap: 11px; }
+.reminder-timing .btn { min-height: 42px; }
 
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .section-heading h2, .dialog-header h2 { margin: 5px 0 0; font-size: clamp(22px, 3vw, 29px); letter-spacing: -.045em; }
@@ -143,6 +157,7 @@ body[data-theme="dark"] .badge { background: #35423a; color: #dce7df; }
 body[data-theme="dark"] .badge.done { background: #214a36; color: #bce9cf; }
 body[data-theme="dark"] .badge.warning { background: #514424; color: #f0d99c; }
 body[data-theme="dark"] .invite-warning { background: #263b30; color: #c1efd6; }
+body[data-theme="dark"] .reminder-notice { border-color: #3a604b; background: #263b30; color: #c1efd6; }
 body[data-theme="dark"] .progress-track { background: #36443d; }
 body[data-theme="dark"] .participant-row { border-color: #303c35; }
 
@@ -183,6 +198,9 @@ body[data-theme="dark"] .participant-row { border-color: #303c35; }
   .metric-grid strong { font-size: 18px; }
   .progress-card { margin-top: 10px; padding: 15px; }
   .two-column { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+  .reminder-options { grid-template-columns: 1fr; }
+  .reminder-timing { grid-template-columns: 1fr 1fr; }
+  .reminder-timing .btn { grid-column: 1 / -1; }
   .panel { padding: 16px; }
   .form-grid { gap: 10px; }
   .form-grid.wide { grid-template-columns: 1fr; }

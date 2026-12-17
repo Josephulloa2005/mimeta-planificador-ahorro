@@ -43,6 +43,11 @@
         </details>
       </div>
     </header>
+    <div class="reminder-notice" id="reminderNotice" role="status" aria-live="polite" hidden>
+      <span class="reminder-notice-icon" aria-hidden="true">◷</span>
+      <p id="reminderNoticeText"></p>
+      <button class="remove-button" id="dismissReminder" aria-label="Cerrar recordatorio">×</button>
+    </div>
 
     <section class="view active" id="overview">
       <div class="hero">
@@ -71,6 +76,20 @@
           </div>
         </article>
       </div>
+      <article class="panel reminder-settings">
+        <div class="panel-header"><div><p class="eyebrow">Seguimiento</p><h3>Recordatorios</h3></div><span class="badge" id="reminderStatus">Avisos en la app</span></div>
+        <p class="privacy-note">Los avisos aparecen cuando abres la app o mientras está abierta en este dispositivo. No se envían si la app está cerrada.</p>
+        <div class="reminder-options">
+          <label class="reminder-option"><input id="reminderMonthly" type="checkbox"><span><strong>Aporte mensual</strong><small>Recordar registrar el aporte del mes.</small></span></label>
+          <label class="reminder-option"><input id="reminderGoal" type="checkbox"><span><strong>Meta mensual</strong><small>Revisar si se alcanzó la meta del mes.</small></span></label>
+          <label class="reminder-option"><input id="reminderReview" type="checkbox"><span><strong>Revisar el progreso</strong><small>Tomar un momento para actualizar el avance.</small></span></label>
+        </div>
+        <div class="reminder-timing">
+          <label>Día del mes<input id="reminderDay" type="number" min="1" max="31"></label>
+          <label>Hora local<input id="reminderTime" type="time"></label>
+          <button class="btn soft" id="testReminder" type="button">Probar aviso</button>
+        </div>
+      </article>
     </section>
 
     <section class="view" id="budget">

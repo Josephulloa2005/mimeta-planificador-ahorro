@@ -26,6 +26,10 @@ En **Invitar** se crea un enlace que contiene una copia del plan en el fragmento
 
 En **Plan mensual**, registra el monto aportado y marca las casillas **Aporte logrado** y **Meta lograda** para llevar el seguimiento de cada mes. El modo oscuro se conserva en ese navegador.
 
+## Recordatorios
+
+En **Resumen → Recordatorios** puedes activar avisos mensuales para registrar el aporte, revisar la meta y revisar el progreso. El valor inicial es el día 30 a las 9:00 a. m., hora de Santo Domingo; si el mes no llega a ese día, el aviso se calcula para su último día. El aviso aparece dentro de la app cuando está abierta y hay un registro de ahorro para ese mes. No es una notificación push y no llega con la app cerrada; la configuración y el control de avisos se guardan en el navegador de cada dispositivo.
+
 ## Generar con IA
 
 La función usa la API de OpenAI. Escribe una clave API en el formulario de IA para cada solicitud; no se guarda en el navegador ni en los datos del plan. La clave se envía al servidor local y este contacta `api.openai.com`. El uso de la API puede tener costo según tu cuenta y modelo.
