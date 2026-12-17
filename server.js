@@ -1,6 +1,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { handleSharedPlanRequest } = require("./shared-plans");
 
 const publicDir = path.join(__dirname, "public");
 const port = Number(process.env.PORT || 3000);
@@ -49,7 +50,8 @@ function sendJson(response, status, value) {
   response.end(JSON.stringify(value));
 }
 
-http.createServer((request, response) => {
+http.createServer(async (request, response) => {
+  if (await handleSharedPlanRequest(request, response)) return;
   if (request.method === "POST" && request.url === "/api/generate") return generate(request, response);
   const relative = request.url === "/" ? "/index.html" : request.url.split("?")[0];
   const file = path.resolve(publicDir, `.${relative}`);

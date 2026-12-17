@@ -27,7 +27,7 @@
   </aside>
   <main>
     <header class="topbar">
-      <div class="page-identity"><img class="page-logo" src="logo.svg" alt=""><div><p class="eyebrow">Mi plan de ahorro</p><h1 id="titleHeading">Mudanza familiar</h1></div></div>
+      <div class="page-identity"><img class="page-logo" src="logo.svg" alt=""><div><p class="eyebrow">Mi plan de ahorro</p><h1 id="titleHeading">Mudanza familiar</h1><p class="sync-status" id="syncStatus" aria-live="polite">Solo en este dispositivo</p></div></div>
       <div class="actions">
         <select id="planSelect" aria-label="Seleccionar plan"></select>
         <button class="btn ghost" id="themeButton" aria-pressed="false">Modo oscuro</button>
@@ -65,7 +65,7 @@
       </div>
       <div class="progress-card"><div class="progress-label"><span>Progreso hacia la meta</span><strong id="progressLabel">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div></div>
       <div class="two-column">
-        <article class="panel"><div class="panel-header"><div><p class="eyebrow">Participantes</p><h3>Aportes</h3></div></div><div id="participantsList"></div><button class="text-button" id="addParticipant">+ Agregar participante</button><p class="privacy-note">Invita a otras personas para compartir una copia del plan.</p></article>
+        <article class="panel"><div class="panel-header"><div><p class="eyebrow">Participantes</p><h3>Aportes</h3></div></div><div id="participantsList"></div><button class="text-button" id="addParticipant">+ Agregar participante</button><p class="privacy-note">Invita a otras personas para registrar sus avances en el mismo plan.</p></article>
         <article class="panel"><div class="panel-header"><div><p class="eyebrow">Configuración</p><h3>Datos del plan</h3></div></div>
           <div class="form-grid">
             <label>Nombre del plan<input id="planNameInput"></label>
@@ -125,11 +125,11 @@
   <dialog id="inviteDialog">
     <form method="dialog" id="inviteForm">
       <div class="dialog-header"><div><p class="eyebrow">Ahorro en equipo</p><h2>Invita a seguir este plan</h2></div><button class="icon-button" value="cancel" aria-label="Cerrar">×</button></div>
-      <p>Comparte este enlace para que otras personas abran una copia del plan y puedan registrar sus avances en su dispositivo.</p>
-      <div class="invite-warning">Los avances no se sincronizan entre dispositivos. El enlace contiene los datos actuales del plan; compártelo solo con personas de confianza.</div>
+      <p>Comparte este enlace privado para que otras personas vean y editen el mismo plan desde sus dispositivos.</p>
+      <div class="invite-warning">Cualquier persona que tenga el enlace podrá ver y modificar el plan. Compártelo solo con personas de confianza.</div>
       <label>Enlace de invitación<input id="inviteLink" readonly></label>
       <p class="privacy-note" id="inviteAvailability"></p>
-      <div class="dialog-actions"><button class="btn ghost" value="cancel">Cerrar</button><button class="btn primary" id="copyInviteButton" type="button">Copiar enlace</button></div>
+      <div class="dialog-actions"><button class="btn ghost" id="revokeInviteButton" type="button" hidden>Desactivar enlace</button><button class="btn ghost" value="cancel">Cerrar</button><button class="btn primary" id="copyInviteButton" type="button" disabled>Copiar enlace</button></div>
     </form>
   </dialog>
   <div class="toast" id="toast"></div>
